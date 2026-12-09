@@ -1,12 +1,9 @@
 """Base repository helper."""
 
-from typing import Generic, TypeVar
 from sqlalchemy.orm import Session
 
-T = TypeVar("T")
 
-
-class BaseRepository(Generic[T]):
+class BaseRepository[T]:
     """Lightweight base repository."""
 
     def __init__(self, db: Session, model: type[T]) -> None:
