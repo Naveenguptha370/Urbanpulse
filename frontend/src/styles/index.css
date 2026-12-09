@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #f6f5fa;
+    --bg-surface: #ffffff;
+    --accent-primary: #6d4aff;
+    --accent-hover: #5b37f0;
+    --accent-soft: #efeaff;
+    --border-subtle: #e4e0f2;
+    --text-primary: #181622;
+    --text-secondary: #5c5870;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+}
