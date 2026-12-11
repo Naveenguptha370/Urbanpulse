@@ -13,5 +13,10 @@ def test_health_check_returns_ok() -> None:
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ok"
-    assert data["service"] == "urbanpulse-api"
+    assert data["service"] == "UrbanPulse"
+    assert data["environment"] == "development"
+    assert data["database"] == "connected"
     assert "timestamp" in data
+    assert isinstance(data["uptime_seconds"], int)
+    assert data["uptime_seconds"] >= 0
+    assert data["checks"]["database"] == "connected"
