@@ -46,7 +46,12 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    app.add_middleware(RateLimitMiddleware, max_requests=300, window_seconds=60)
+    app.add_middleware(
+        RateLimitMiddleware,
+        max_requests=settings.RATE_LIMIT_REQUESTS,
+        window_seconds=settings.RATE_LIMIT_WINDOW_SECONDS,
+        trust_proxy_headers=settings.TRUST_PROXY_HEADERS,
+    )
     app.add_middleware(RequestContextMiddleware)
 
     register_exception_handlers(app)

@@ -8,3 +8,6 @@ def test_health_response_fields(client: TestClient) -> None:
     assert set(["status", "service", "environment", "database", "timestamp"]).issubset(
         body.keys()
     )
+    assert isinstance(body["uptime_seconds"], int)
+    assert body["uptime_seconds"] >= 0
+    assert body["checks"]["database"] == body["database"]

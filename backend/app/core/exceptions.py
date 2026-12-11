@@ -67,13 +67,16 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(AppException)
     async def app_exception_handler(_request: Request, exc: AppException) -> JSONResponse:
+        details = exc.details
+        if isinstance(details, dict):
+            details = {str(key): value for key, value in details.items()}
         return JSONResponse(
             status_code=exc.status_code,
             content={
                 "error": {
                     "code": exc.code,
                     "message": exc.message,
-                    "details": exc.details,
+                    "details": details,
                 }
             },
         )
@@ -82,13 +85,22 @@ def register_exception_handlers(app: FastAPI) -> None:
     async def validation_exception_handler(
         _request: Request, exc: RequestValidationError
     ) -> JSONResponse:
+        normalized_errors = []
+        for error in exc.errors():
+            normalized_errors.append(
+                {
+                    "field": ".".join(str(part) for part in error["loc"]),
+                    "message": error["msg"],
+                    "type": error["type"],
+                }
+            )
         return JSONResponse(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             content={
                 "error": {
                     "code": "VALIDATION_ERROR",
                     "message": "Request validation failed",
-                    "details": exc.errors(),
+                    "details": normalized_errors,
                 }
             },
         )

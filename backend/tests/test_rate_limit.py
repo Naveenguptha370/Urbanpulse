@@ -19,3 +19,6 @@ def test_rate_limit_middleware_blocks_excess_requests() -> None:
     blocked = c.get("/ping")
     assert blocked.status_code == 429
     assert blocked.json()["error"]["code"] == "RATE_LIMIT_EXCEEDED"
+    assert blocked.headers["X-RateLimit-Limit"] == "3"
+    assert blocked.headers["X-RateLimit-Remaining"] == "0"
+    assert int(blocked.headers["Retry-After"]) >= 1
